@@ -282,6 +282,44 @@
     background: var(--accent-soft);
   }
 
+  .tag.rebuy {
+    color: #fff8f2;
+    border-color: var(--accent);
+    background: var(--accent);
+    font-weight: 600;
+  }
+
+  .chip.star[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff8f2;
+  }
+
+  .thumb {
+    flex: none;
+    width: 64px;
+    height: 88px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumb .icon { width: 28px; height: 40px; }
+
+  .thumb .pending {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
   .card-foot {
     display: flex;
     justify-content: space-between;
@@ -375,7 +413,9 @@
     margin-bottom: 14px;
   }
 
-  .sheet-hero .icon { width: 56px; height: 78px; }
+  .sheet-hero .thumb { width: 84px; height: 116px; border-radius: 8px; }
+  .sheet-hero .thumb .icon { width: 36px; height: 52px; }
+  .sheet-hero .thumb .pending { font-size: 9px; }
 
   .sheet h2 {
     margin: 0 0 2px;
@@ -432,12 +472,6 @@
     color: var(--accent-ink);
   }
 
-  .photo-pending {
-    font-size: 12px;
-    color: var(--ink-faint);
-    text-align: center;
-    padding: 8px;
-  }
 </style>
 
 <div class="wrap">
@@ -453,6 +487,7 @@
       <button class="chip" data-filter="全部" aria-pressed="true">全部</button>
       <button class="chip" data-filter="甘口" aria-pressed="false">甘口</button>
       <button class="chip" data-filter="辛口" aria-pressed="false">辛口</button>
+      <button class="chip star" id="rebuy-toggle" aria-pressed="false">★ 只看想回購</button>
     </div>
   </header>
 
@@ -485,6 +520,7 @@
       price: 1800,
       volume: 720,
       buyDate: "2026-12-22",
+      repurchase: false,
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -500,6 +536,7 @@
       price: 1800,
       volume: 720,
       buyDate: "2026-12-22",
+      repurchase: false,
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -515,6 +552,7 @@
       price: 1800,
       volume: 720,
       buyDate: "2026-12-22",
+      repurchase: false,
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -530,6 +568,7 @@
       price: 1800,
       volume: 720,
       buyDate: "2026-12-22",
+      repurchase: false,
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -545,6 +584,7 @@
       price: 1800,
       volume: 720,
       buyDate: "2026-12-22",
+      repurchase: false,
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -560,6 +600,7 @@
       price: 1800,
       volume: 720,
       buyDate: "2026-12-22",
+      repurchase: false,
       note: "日本酒度 -90 為海報標示的極甘數值，差距非常大。"
     }
   ];
@@ -586,18 +627,31 @@
       '</svg>';
   }
 
+  function thumbHtml(s) {
+    var t = 1 - (Math.max(DOMAIN_MIN, Math.min(DOMAIN_MAX, s.nds)) - DOMAIN_MIN) / (DOMAIN_MAX - DOMAIN_MIN);
+    var base = t > 0.5 ? "var(--sweet)" : "var(--dry)";
+    var bg = "linear-gradient(160deg, color-mix(in srgb, " + base + " 38%, var(--surface)), var(--surface))";
+    return (
+      '<div class="thumb" style="background:' + bg + '">' +
+        bottleIcon(s.nds) +
+        '<span class="pending">照片待補</span>' +
+      '</div>'
+    );
+  }
+
   function cardHtml(s) {
     var namaTagClass = s.namaWarn ? "tag warn" : "tag";
     return (
       '<button class="card" type="button" data-id="' + s.id + '">' +
         '<div class="card-top">' +
-          '<div class="icon">' + bottleIcon(s.nds) + '</div>' +
+          thumbHtml(s) +
           '<div class="card-body">' +
             '<p class="card-name serif">' + s.name + '</p>' +
             '<p class="card-type">' + s.type + '</p>' +
             '<div class="dial"><span class="mark" style="left:' + dialPercent(s.nds) + '%"></span></div>' +
             '<div class="dial-labels"><span>甘 ' + s.sweetness + (s.sweetness !== "中口" ? " · 日本酒度 " + s.nds : "") + '</span><span>辛</span></div>' +
             '<div class="tags">' +
+              (s.repurchase ? '<span class="tag rebuy">★ 想回購</span>' : '') +
               '<span class="tag">精米 ' + s.seimai + '%</span>' +
               '<span class="' + namaTagClass + '">' + s.nama + '</span>' +
             '</div>' +
@@ -626,12 +680,11 @@
 
     return (
       '<div class="sheet-hero">' +
-        '<div class="icon">' + bottleIcon(s.nds) + '</div>' +
-        '<div><h2 id="sheet-name" class="serif">' + s.name + '</h2><p class="sheet-type">' + s.type + '</p></div>' +
+        thumbHtml(s) +
+        '<div><h2 id="sheet-name" class="serif">' + s.name + (s.repurchase ? ' <span class="tag rebuy">★ 想回購</span>' : '') + '</h2><p class="sheet-type">' + s.type + '</p></div>' +
       '</div>' +
       '<div class="sheet-grid">' + rows + '</div>' +
-      notes +
-      '<p class="photo-pending">照片尚未加入，之後提供照片後會補上</p>'
+      notes
     );
   }
 
@@ -640,6 +693,7 @@
   var sheetContent = document.getElementById('sheet-content');
   var scrimEl = document.getElementById('scrim');
   var currentFilter = '全部';
+  var onlyRebuy = false;
 
   function matchesFilter(s, f) {
     if (f === '全部') return true;
@@ -649,7 +703,9 @@
   }
 
   function render() {
-    var items = SAKE.filter(function (s) { return matchesFilter(s, currentFilter); });
+    var items = SAKE.filter(function (s) {
+      return matchesFilter(s, currentFilter) && (!onlyRebuy || s.repurchase);
+    });
     listEl.innerHTML = items.map(cardHtml).join('');
     document.getElementById('stat-count').textContent = items.length;
     Array.prototype.forEach.call(listEl.querySelectorAll('.card'), function (btn) {
@@ -675,15 +731,21 @@
   document.getElementById('sheet-close').addEventListener('click', closeSheet);
   scrimEl.addEventListener('click', closeSheet);
 
-  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (chip) {
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-filter]'), function (chip) {
     chip.addEventListener('click', function () {
-      Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-filter]'), function (c) {
         c.setAttribute('aria-pressed', 'false');
       });
       chip.setAttribute('aria-pressed', 'true');
       currentFilter = chip.getAttribute('data-filter');
       render();
     });
+  });
+
+  document.getElementById('rebuy-toggle').addEventListener('click', function () {
+    onlyRebuy = !onlyRebuy;
+    this.setAttribute('aria-pressed', String(onlyRebuy));
+    render();
   });
 
   render();
