@@ -309,6 +309,14 @@
 
   .thumb .icon { width: 28px; height: 40px; }
 
+  .thumb.photo { background: #fbfaf6; }
+  .thumb.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+  }
+
   .thumb .pending {
     position: absolute;
     bottom: 3px;
@@ -520,7 +528,8 @@
       price: 1800,
       volume: 720,
       buyDate: "2026-12-22",
-      repurchase: false,
+      repurchase: true,
+      photo: "pic/01-eikou-fuji-shumirai.jpg",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -537,6 +546,7 @@
       volume: 720,
       buyDate: "2026-12-22",
       repurchase: false,
+      photo: "pic/02-eikou-fuji-survival.jpg",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -553,6 +563,7 @@
       volume: 720,
       buyDate: "2026-12-22",
       repurchase: false,
+      photo: "pic/03-eikou-fuji-hoshimatsuri.jpg",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -569,6 +580,7 @@
       volume: 720,
       buyDate: "2026-12-22",
       repurchase: false,
+      photo: "pic/04-akagisan-yamadanishiki.png",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -585,6 +597,7 @@
       volume: 720,
       buyDate: "2026-12-22",
       repurchase: false,
+      photo: "pic/05-kantou-no-hana.jpg",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -601,6 +614,7 @@
       volume: 720,
       buyDate: "2026-12-22",
       repurchase: false,
+      photo: "pic/06-eikou-fuji-crimson-glory.jpg",
       note: "日本酒度 -90 為海報標示的極甘數值，差距非常大。"
     }
   ];
@@ -628,6 +642,9 @@
   }
 
   function thumbHtml(s) {
+    if (s.photo) {
+      return '<div class="thumb photo"><img src="' + s.photo + '" alt="' + s.name + '" loading="lazy"></div>';
+    }
     var t = 1 - (Math.max(DOMAIN_MIN, Math.min(DOMAIN_MAX, s.nds)) - DOMAIN_MIN) / (DOMAIN_MAX - DOMAIN_MIN);
     var base = t > 0.5 ? "var(--sweet)" : "var(--dry)";
     var bg = "linear-gradient(160deg, color-mix(in srgb, " + base + " 38%, var(--surface)), var(--surface))";
