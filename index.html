@@ -522,6 +522,7 @@
       nds: -6,
       sweetness: "甘口",
       seimai: 50,
+      alcohol: 16.7,
       nama: "生酒",
       namaWarn: false,
       namaNote: "",
@@ -539,6 +540,7 @@
       nds: -4,
       sweetness: "甘口",
       seimai: 50,
+      alcohol: 16.9,
       nama: "生酒",
       namaWarn: false,
       namaNote: "",
@@ -573,6 +575,7 @@
       nds: 2,
       sweetness: "辛口",
       seimai: 50,
+      alcohol: 16,
       nama: "生酒",
       namaWarn: false,
       namaNote: "",
@@ -589,7 +592,8 @@
       type: "純米吟釀",
       nds: -8,
       sweetness: "甘口",
-      seimai: 50,
+      seimai: 60,
+      alcohol: 15.5,
       nama: "未確認",
       namaWarn: true,
       namaNote: "海報沒有標示生酒欄，留白不做推測。",
@@ -607,6 +611,7 @@
       nds: -90,
       sweetness: "極甘",
       seimai: 50,
+      alcohol: 9.8,
       nama: "待確認",
       namaWarn: true,
       namaNote: "日本商家標示「無濾過火入れ原酒」（已加熱過），生酒欄建議填「否」，尚待你確認後更新。",
@@ -670,6 +675,7 @@
             '<div class="tags">' +
               (s.repurchase ? '<span class="tag rebuy">★ 想回購</span>' : '') +
               '<span class="tag">精米 ' + s.seimai + '%</span>' +
+              (s.alcohol ? '<span class="tag">酒精 ' + s.alcohol + '%</span>' : '') +
               '<span class="' + namaTagClass + '">' + s.nama + '</span>' +
             '</div>' +
           '</div>' +
@@ -686,6 +692,9 @@
     var rows = '';
     rows += '<div class="stat-box"><div class="label">甘辛 / 日本酒度</div><div class="val">' + s.sweetness + ' (' + s.nds + ')</div></div>';
     rows += '<div class="stat-box"><div class="label">精米歩合</div><div class="val">' + s.seimai + '%</div></div>';
+    if (s.alcohol) {
+      rows += '<div class="stat-box"><div class="label">酒精濃度</div><div class="val">' + s.alcohol + '%</div></div>';
+    }
     rows += '<div class="stat-box"><div class="label">生酒</div><div class="val">' + s.nama + '</div></div>';
     rows += '<div class="stat-box"><div class="label">價格 / 容量</div><div class="val mono">NT$' + s.price.toLocaleString() + ' · ' + s.volume + 'ml</div></div>';
     rows += '<div class="stat-box"><div class="label">購入日</div><div class="val mono">' + fmtDate(s.buyDate) + '</div></div>';
