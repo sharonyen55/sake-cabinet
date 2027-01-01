@@ -440,6 +440,26 @@
     color: var(--ink-soft);
   }
 
+  .tip-box {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 14px;
+    background: var(--surface);
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .tip-box .label {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+
   .sheet-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -534,7 +554,9 @@
       buyDate: "2026-12-22",
       repurchase: true,
       photo: "pic/01-eikou-fuji-shumirai.jpg",
-      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
+      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。",
+      serve: "冰鎮 5-10°C，無濾過生原酒＋大吟釀香氣纖細，不建議加熱。",
+      pairing: "生魚片（白肉魚）、起司拼盤、水果、清爽前菜。"
     },
     {
       id: 2,
@@ -552,7 +574,9 @@
       buyDate: "2026-12-22",
       repurchase: false,
       photo: "pic/02-eikou-fuji-survival.jpg",
-      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
+      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。",
+      serve: "冰鎮 5-10°C，香氣纖細不適合加熱。",
+      pairing: "偏甜口感，適合搭配帶一點辛香的料理平衡甜度。"
     },
     {
       id: 3,
@@ -570,7 +594,9 @@
       buyDate: "2026-12-22",
       repurchase: false,
       photo: "pic/03-eikou-fuji-hoshimatsuri.jpg",
-      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
+      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。",
+      serve: "冰鎮 5-10°C，三支裡甘度最高。",
+      pairing: "適合單喝當餐前酒，或配甜點、水果塔。"
     },
     {
       id: 4,
@@ -588,7 +614,9 @@
       buyDate: "2026-12-22",
       repurchase: false,
       photo: "pic/04-akagisan-yamadanishiki.png",
-      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
+      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。",
+      serve: "冰鎮或常溫 10-15°C，辛口生酒不適合加熱。",
+      pairing: "烤物、鹽烤魚、天婦羅、台式熱炒，辛口解油膩。"
     },
     {
       id: 5,
@@ -606,7 +634,9 @@
       buyDate: "2026-12-22",
       repurchase: false,
       photo: "pic/05-kantou-no-hana.jpg",
-      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
+      note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。",
+      serve: "冰鎮，精米60%米香味較重，比大吟釀樸實。",
+      pairing: "家常菜、滷味、略重口味的下酒菜。"
     },
     {
       id: 6,
@@ -624,7 +654,9 @@
       buyDate: "2026-12-22",
       repurchase: false,
       photo: "pic/06-eikou-fuji-crimson-glory.jpg",
-      note: "日本酒度 -90 為海報標示的極甘數值，差距非常大。"
+      note: "日本酒度 -90 為海報標示的極甘數值，差距非常大。",
+      serve: "務必冰鎮，像甜白酒，極甘＋低酒精走甜點酒路線。",
+      pairing: "巧克力、藍起司、水果甜點，當餐後酒單喝也適合。"
     }
   ];
 
@@ -708,13 +740,17 @@
       notes += '<div class="sheet-note warn">' + s.namaNote + '</div>';
     }
 
+    var tips = '<div class="tip-box"><span class="label">喝法</span>' + s.serve + '</div>';
+    tips += '<div class="tip-box"><span class="label">搭配</span>' + s.pairing + '</div>';
+
     return (
       '<div class="sheet-hero">' +
         thumbHtml(s) +
         '<div><h2 id="sheet-name" class="serif">' + s.name + (s.repurchase ? ' <span class="tag rebuy">★ 想回購</span>' : '') + '</h2><p class="sheet-type">' + s.type + '</p></div>' +
       '</div>' +
       '<div class="sheet-grid">' + rows + '</div>' +
-      notes
+      notes +
+      tips
     );
   }
 
