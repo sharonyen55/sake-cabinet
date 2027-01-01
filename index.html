@@ -484,6 +484,7 @@
       namaNote: "",
       price: 1800,
       volume: 720,
+      buyDate: "2026-12-22",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -498,6 +499,7 @@
       namaNote: "",
       price: 1800,
       volume: 720,
+      buyDate: "2026-12-22",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -512,6 +514,7 @@
       namaNote: "",
       price: 1800,
       volume: 720,
+      buyDate: "2026-12-22",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -526,6 +529,7 @@
       namaNote: "",
       price: 1800,
       volume: 720,
+      buyDate: "2026-12-22",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -540,6 +544,7 @@
       namaNote: "海報沒有標示生酒欄，留白不做推測。",
       price: 1800,
       volume: 720,
+      buyDate: "2026-12-22",
       note: "甘辛依海報標示的日本酒度推算，非店家直接標示甘辛。"
     },
     {
@@ -554,9 +559,15 @@
       namaNote: "日本商家標示「無濾過火入れ原酒」（已加熱過），生酒欄建議填「否」，尚待你確認後更新。",
       price: 1800,
       volume: 720,
+      buyDate: "2026-12-22",
       note: "日本酒度 -90 為海報標示的極甘數值，差距非常大。"
     }
   ];
+
+  function fmtDate(iso) {
+    var p = iso.split("-");
+    return p[0] + "/" + p[1] + "/" + p[2];
+  }
 
   var DOMAIN_MIN = -20, DOMAIN_MAX = 15;
 
@@ -594,7 +605,7 @@
         '</div>' +
         '<div class="card-foot mono">' +
           '<span class="price"><span class="unit">NT$</span>' + s.price.toLocaleString() + '</span>' +
-          '<span class="vol">' + s.volume + 'ml</span>' +
+          '<span class="vol">' + s.volume + 'ml · ' + fmtDate(s.buyDate) + '</span>' +
         '</div>' +
       '</button>'
     );
@@ -606,6 +617,7 @@
     rows += '<div class="stat-box"><div class="label">精米歩合</div><div class="val">' + s.seimai + '%</div></div>';
     rows += '<div class="stat-box"><div class="label">生酒</div><div class="val">' + s.nama + '</div></div>';
     rows += '<div class="stat-box"><div class="label">價格 / 容量</div><div class="val mono">NT$' + s.price.toLocaleString() + ' · ' + s.volume + 'ml</div></div>';
+    rows += '<div class="stat-box"><div class="label">購入日</div><div class="val mono">' + fmtDate(s.buyDate) + '</div></div>';
 
     var notes = '<div class="sheet-note">' + s.note + '</div>';
     if (s.namaNote) {
